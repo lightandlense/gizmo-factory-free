@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Gizmo Factory — Print Markers</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #fff; font-family: monospace; padding: 32px; color: #222; }
+    h1 { font-size: 20px; margin-bottom: 6px; }
+    p { font-size: 13px; color: #555; margin-bottom: 28px; }
+
+    .marker-grid {
+      display: flex;
+      gap: 48px;
+      flex-wrap: wrap;
+      align-items: flex-start;
+    }
+
+    .marker-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .marker-card svg {
+      border: 3px solid #000;
+      display: block;
+    }
+
+    .marker-label {
+      font-size: 15px;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .marker-sub {
+      font-size: 12px;
+      color: #666;
+      text-align: center;
+    }
+
+    .print-hint {
+      margin-top: 32px;
+      font-size: 12px;
+      color: #888;
+    }
+
+    button {
+      margin-bottom: 24px;
+      padding: 10px 24px;
+      background: #111;
+      color: white;
+      border: none;
+      font: 14px monospace;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+    button:hover { background: #333; }
+
+    @media print {
+      button, p, h1, .print-hint { display: none; }
+      body { padding: 0; }
+      .marker-grid { gap: 60px; padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Gizmo Factory — Markers</h1>
+  <p>Print at 10cm+ per marker for reliable detection. Hold up to your webcam during the simulation.</p>
+
+  <button onclick="window.print()">Print Markers</button>
+
+  <div class="marker-grid" id="grid"></div>
+
+  <p class="print-hint">Tip: print on white card stock, cut with a small white border around each marker.</p>
+
+  <script src="https://cdn.jsdelivr.net/npm/js-aruco2/src/cv.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/js-aruco2/src/aruco.js"></script>
+  <script src="aruco-4x4-dict.js"></script>
+  <script>
+    const MARKERS = [
+      { id: 0, label: 'ID 0 — Block',  sub: 'Deflects balls' },
+      { id: 3, label: 'ID 3 — Spring', sub: 'Launches balls upward' },
+    ];
+
+    const SIZE = 240;
+    const dict = new AR.Dictionary('ARUCO_4X4_50');
+    const grid = document.getElementById('grid');
+
+    MARKERS.forEach(({ id, label, sub }) => {
+      const svgStr = dict.generateSVG(id);
+      const card = document.createElement('div');
+      card.className = 'marker-card';
+
+      const wrap = document.createElement('div');
+      wrap.innerHTML = svgStr;
+      const svgEl = wrap.querySelector('svg');
+      if (svgEl) {
+        svgEl.setAttribute('width', SIZE);
+        svgEl.setAttribute('height', SIZE);
+      }
+
+      const lbl = document.createElement('div');
+      lbl.className = 'marker-label';
+      lbl.textContent = label;
+
+      const subEl = document.createElement('div');
+      subEl.className = 'marker-sub';
+      subEl.textContent = sub;
+
+      card.appendChild(wrap);
+      card.appendChild(lbl);
+      card.appendChild(subEl);
+      grid.appendChild(card);
+    });
+  </script>
+</body>
+</html>

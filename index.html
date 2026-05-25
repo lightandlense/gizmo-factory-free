@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gizmo Factory</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="ui-panel">
+        <h2>Gizmo Factory</h2>
+
+        <div class="control-group">
+            <label>Spawn Interval (<span id="interval-val">200</span>ms)</label>
+            <input type="range" id="spawn-interval" min="50" max="2000" value="200">
+        </div>
+
+        <div class="control-group">
+            <label>Balls Per Spawn (<span id="balls-per-spawn-val">1</span>)</label>
+            <input type="range" id="balls-per-spawn" min="1" max="12" value="1">
+        </div>
+
+
+        <div class="control-group">
+            <label>Spawn X Position (<span id="spawn-x-val">50</span>%)</label>
+            <input type="range" id="spawn-x" min="10" max="90" value="50">
+        </div>
+
+        <div class="control-group">
+            <label>Ball Radius (<span id="ball-radius-val">20</span>px)</label>
+            <input type="range" id="ball-radius" min="8" max="50" value="20">
+        </div>
+
+        <div class="control-group">
+            <label>Ball Color</label>
+            <select id="ball-color-mode" style="width:100%; padding:8px; background:#4a4a4a; color:white; border:none; border-radius:4px; margin-top:5px; font-family:inherit;">
+                <option value="neon">Neon Mix</option>
+                <option value="rainbow">Rainbow</option>
+                <option value="white">White</option>
+            </select>
+        </div>
+
+        <div class="control-group">
+            <label>Ball Bounciness (<span id="restitution-val">0.6</span>)</label>
+            <input type="range" id="restitution" min="0" max="1" step="0.1" value="0.6">
+        </div>
+
+        <h2>Markers</h2>
+
+        <div class="marker-legend">
+            <div class="marker-item">
+                <div class="marker-badge block">0</div>
+                <span>Block — deflects balls</span>
+            </div>
+            <div class="marker-item">
+                <div class="marker-badge spring">3</div>
+                <span>Spring — launches balls</span>
+            </div>
+        </div>
+
+        <h2>Camera</h2>
+
+        <div class="control-group" style="display: flex; align-items: center; justify-content: space-between;">
+            <label for="cam-flip" style="margin-bottom: 0;">Mirror Camera</label>
+            <input type="checkbox" id="cam-flip" checked style="width: 20px; height: 20px;">
+        </div>
+
+        <div class="control-group">
+            <label>Camera Input</label>
+            <select id="camera-select" style="width:100%; padding:8px; background:#4a4a4a; color:white; border:none; border-radius:4px; margin-top:5px; font-family:inherit;">
+                <option value="">Default Camera</option>
+            </select>
+        </div>
+
+        <button id="start-btn">Start Webcam</button>
+        <button id="toggle-bg-btn">Toggle Webcam BG</button>
+        <button id="clear-balls">Clear Balls</button>
+
+        <div class="status" id="status-msg">Waiting to start...</div>
+        <div style="font-size: 0.8rem; color: #aaa; text-align: center; margin-top: 10px;">
+            Press H to hide/show panel &nbsp;|&nbsp; F for fullscreen
+        </div>
+    </div>
+
+    <div id="video-bg-container">
+        <canvas id="video-bg"></canvas>
+    </div>
+
+    <div id="canvas-container"></div>
+
+    <video id="webcam" autoplay playsinline style="display:none;"></video>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/js-aruco2/src/cv.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/js-aruco2/src/aruco.js"></script>
+    <script src="aruco-4x4-dict.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
